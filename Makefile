@@ -29,9 +29,13 @@ node_modules: package-lock.json
 	npm install
 	@touch node_modules
 
+# VoipAppz Builder runs `make dev PORT=4200`, where PORT is the page's port
+# (builder.toml). The Hono server reads PORT too, so it is given its own here;
+# otherwise it takes 4200 and pushes Vite to 4201.
+SERVER_PORT ?= 3000
 dev: .env node_modules ## Run the app: Hono (:3000) + Vite with hot reload (:4200)
 	@echo "→ http://localhost:4200"
-	npm run dev:all
+	PORT=$(SERVER_PORT) npm run dev:all
 
 check: node_modules ## Everything CI checks: lint, unit tests (React + server), build
 	npm run lint
